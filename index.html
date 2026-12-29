@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Đề Kiểm Tra Cuối HK1 Toán 12 — Game Ôn Tập</title>
+<style>
+:root {
+  --bg: #0b1026;
+  --bg2: #151c3d;
+  --card: #1a234a;
+  --text: #eef3ff;
+  --muted: #9fb0db;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --ok: #22c55e;
+  --bad: #ef4444;
+  --warn: #f59e0b;
+  --border: rgba(255,255,255,0.14);
+  --btn-text: #06101f;
+  --wm-color: rgba(255,255,255,0.055);
+}
+body[data-theme="space"] { --bg:#080d22; --bg2:#131b3d; --card:#18224a; --text:#eef4ff; --muted:#9bb0de; --accent:#38bdf8; --accent2:#a78bfa; --border:rgba(148,163,255,0.22); --btn-text:#061224; --wm-color:rgba(255,255,255,0.055); }
+body[data-theme="ocean"] { --bg:#041c2c; --bg2:#093148; --card:#0d3f5c; --text:#e6f9ff; --muted:#8fd3e8; --accent:#2dd4bf; --accent2:#38bdf8; --border:rgba(125,211,252,0.22); --btn-text:#03202a; --wm-color:rgba(255,255,255,0.055); }
+body[data-theme="jungle"] { --bg:#0b1f14; --bg2:#143522; --card:#1b452d; --text:#ecfdf3; --muted:#9cd4b1; --accent:#4ade80; --accent2:#facc15; --border:rgba(134,239,172,0.22); --btn-text:#072411; --wm-color:rgba(255,255,255,0.055); }
+body[data-theme="cyber"] { --bg:#0d061a; --bg2:#1b0c36; --card:#241145; --text:#f8efff; --muted:#c4a7e7; --accent:#f43f5e; --accent2:#06b6d4; --border:rgba(244,63,94,0.28); --btn-text:#ffffff; --wm-color:rgba(255,255,255,0.055); }
+body[data-theme="kingdom"] { --bg:#1f140a; --bg2:#342211; --card:#422c17; --text:#fef7e8; --muted:#dfc295; --accent:#fbbf24; --accent2:#f97316; --border:rgba(251,191,36,0.26); --btn-text:#231305; --wm-color:rgba(255,235,190,0.06); }
+body[data-theme="desert"] { --bg:#2b180c; --bg2:#472914; --card:#59351c; --text:#fff5eb; --muted:#e9c3a2; --accent:#fb923c; --accent2:#facc15; --border:rgba(251,146,60,0.28); --btn-text:#241004; --wm-color:rgba(255,240,220,0.06); }
+body[data-theme="arctic"] { --bg:#e8f3fb; --bg2:#d6eaf8; --card:#ffffff; --text:#0f2942; --muted:#476985; --accent:#0284c7; --accent2:#2563eb; --border:rgba(15,41,66,0.14); --btn-text:#ffffff; --wm-color:rgba(15,41,66,0.055); }
+body[data-theme="laboratory"] { --bg:#f1f5f9; --bg2:#e2e8f0; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#0d9488; --accent2:#4f46e5; --border:rgba(15,23,42,0.13); --btn-text:#ffffff; --wm-color:rgba(15,23,42,0.05); }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at top right, var(--bg2), var(--bg) 65%);
+  color: var(--text); min-height: 100vh; line-height: 1.55; position: relative; overflow-x: hidden;
+}
+.watermark {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 80px;
+  align-content: space-around; justify-items: center; overflow: hidden;
+}
+.watermark span {
+  font-size: clamp(22px, 3vw, 34px); font-weight: 800; letter-spacing: 2px;
+  color: var(--wm-color); transform: rotate(-28deg); white-space: nowrap; user-select: none;
+}
+.app { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 14px 14px 48px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+  padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.22); margin-bottom: 16px;
+}
+h1, h2, h3 { margin-top: 0; }
+.hidden { display: none !important; }
+
+/* Zero-CDN Math CSS */
+.math { font-family: "Times New Roman", Cambria, Georgia, serif; font-size: 1.08em; display: inline; }
+.math i { font-style: italic; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; line-height: 1.1; font-size: 0.92em; }
+.frac .num { border-bottom: 1.3px solid currentColor; padding: 0 3px 1px; }
+.frac .den { padding: 1px 3px 0; }
+.vec { position: relative; display: inline-block; padding-top: 2px; }
+.vec::before { content: "→"; position: absolute; top: -0.62em; left: 50%; transform: translateX(-50%); font-size: 0.72em; font-style: normal; line-height: 1; }
+.sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; }
+.sqrt::before { content: "√"; font-size: 1.1em; margin-right: 1px; }
+.sqrt > span { border-top: 1.3px solid currentColor; padding: 0 2px; }
+.sys { display: inline-flex; align-items: center; vertical-align: middle; margin: 4px 2px; }
+.sys-brace { font-size: 2.1em; line-height: 1; margin-right: 3px; font-weight: 300; }
+.sys-rows { display: inline-flex; flex-direction: column; text-align: left; gap: 2px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.94em; overflow-x: auto; display: block; }
+.data-table table { width: 100%; border-collapse: collapse; min-width: 440px; }
+.data-table th, .data-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: center; }
+.data-table th { background: rgba(128,128,128,0.14); font-weight: 700; }
+
+/* SVG box */
+.svg-wrap {
+  background: #ffffff; color: #111827; border-radius: 12px; padding: 10px;
+  margin: 12px auto; max-width: 480px; text-align: center;
+  border: 1px solid rgba(0,0,0,0.12); overflow-x: auto;
+}
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+/* Themes Grid */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.theme-btn {
+  border: 2px solid var(--border); background: rgba(128,128,128,0.1); color: var(--text);
+  border-radius: 12px; padding: 8px 10px; cursor: pointer; font-weight: 600; font-size: 0.88em;
+  display: flex; align-items: center; gap: 6px; transition: 0.18s;
+}
+.theme-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.2); transform: translateY(-1px); }
+
+/* Inputs & Buttons */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+label { display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
+input[type="text"], input[type="password"], select {
+  width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: rgba(128,128,128,0.1); color: var(--text); font-size: 16px; outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+.btn {
+  border: none; border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 0.96em;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.16s;
+}
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-text); }
+.btn-secondary { background: rgba(128,128,128,0.18); color: var(--text); border: 1px solid var(--border); }
+.btn-warn { background: var(--warn); color: #1c1002; }
+.btn-ok { background: var(--ok); color: #052e16; }
+.btn:active { transform: scale(0.97); }
+
+/* Top HUD */
+.hud {
+  position: sticky; top: 8px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+}
+.hud-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.9em; font-weight: 700; }
+.pill { background: rgba(128,128,128,0.16); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); }
+.hud-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hud-controls select { width: auto; padding: 6px 10px; font-size: 0.85em; }
+
+/* Question Cards */
+.part-banner {
+  background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(129,140,248,0.18));
+  border-left: 5px solid var(--accent); padding: 12px 16px; border-radius: 12px;
+  font-weight: 800; margin: 18px 0 12px; font-size: 1.02em;
+}
+.q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.q-num { font-weight: 800; font-size: 1.05em; color: var(--accent); }
+.badge-level {
+  font-size: 0.78em; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: rgba(56,189,248,0.18); color: var(--accent); border: 1px solid var(--accent);
+}
+.options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+.opt-btn {
+  text-align: left; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: rgba(128,128,128,0.08); color: var(--text); cursor: pointer; font-size: 0.98em;
+  display: flex; align-items: center; gap: 10px; transition: 0.15s;
+}
+.opt-key {
+  width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; background: rgba(128,128,128,0.22); flex-shrink: 0;
+}
+.opt-btn.selected { border-color: var(--accent); background: rgba(56,189,248,0.2); }
+.opt-btn.selected .opt-key { background: var(--accent); color: var(--btn-text); }
+.opt-btn.correct { border-color: var(--ok); background: rgba(34,197,94,0.2); }
+.opt-btn.wrong { border-color: var(--bad); background: rgba(239,68,68,0.2); }
+
+/* TF Rows */
+.tf-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(128,128,128,0.06); margin-top: 8px;
+}
+.tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.tf-btn {
+  padding: 7px 13px; border-radius: 9px; border: 1.5px solid var(--border);
+  background: rgba(128,128,128,0.12); color: var(--text); font-weight: 700; cursor: pointer;
+}
+.tf-btn.sel-t { background: var(--ok); color: #052e16; border-color: var(--ok); }
+.tf-btn.sel-f { background: var(--bad); color: #fff; border-color: var(--bad); }
+.tf-row.is-ok { border-color: var(--ok); background: rgba(34,197,94,0.14); }
+.tf-row.is-bad { border-color: var(--bad); background: rgba(239,68,68,0.14); }
+
+/* Hint & Solution */
+.hint-area { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.hint-item {
+  margin-top: 8px; padding: 9px 12px; border-radius: 10px;
+  background: rgba(245,158,11,0.15); border-left: 4px solid var(--warn); font-size: 0.94em;
+}
+.sol-box {
+  margin-top: 12px; padding: 13px 15px; border-radius: 12px;
+  background: rgba(34,197,94,0.11); border: 1px solid rgba(34,197,94,0.4); font-size: 0.95em;
+}
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.honor-badge {
+  padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.88em;
+  background: linear-gradient(135deg, #f59e0b, #facc15); color: #2a1400;
+}
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.filter-btn.active { background: var(--accent); color: var(--btn-text); }
+.err-msg { color: #f87171; font-weight: 700; font-size: 0.92em; margin-top: 6px; }
+</style>
+</head>
+<body data-theme="space">
+<div class="watermark" aria-hidden="true">
+  <span>Thầy Trình Toán</span><span>Thầy Trình Toán</span><span>Thầy Trình Toán</span>
+  <span>Thầy Trình Toán</span><span>Thầy Trình Toán</span><span>Thầy Trình Toán</span>
+  <span>Thầy Trình Toán</span><span>Thầy Trình Toán</span><span>Thầy Trình Toán</span>
+</div>
+
+<div class="app">
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <div id="screen-login" class="card">
+    <div style="text-align:center; margin-bottom:14px;">
+      <div style="font-size:0.9em; color:var(--muted); font-weight:700;">SỞ GD&amp;ĐT HẢI PHÒNG • NĂM HỌC 2026 – 2027</div>
+      <h1 style="margin:6px 0; font-size:1.55em;">🎮 CHINH PHỤC ĐỀ CUỐI HK1 TOÁN 12</h1>
+      <div style="color:var(--muted); font-size:0.94em;">22 câu chuẩn CV 764 (12 TN 4 lựa chọn • 4 Đúng/Sai • 6 Trả lời ngắn) • Chạy 100% Offline</div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label for="inp-name">Họ và tên học sinh (bắt buộc)</label>
+        <input id="inp-name" type="text" placeholder="Ví dụ: Hoàng Tiến Dũng" autocomplete="off">
+      </div>
+      <div>
+        <label for="inp-class">Lớp (bắt buộc)</label>
+        <input id="inp-class" type="text" placeholder="Ví dụ: 12A1" autocomplete="off">
+      </div>
+    </div>
+
+    <label>Chọn chủ đề giao diện (8 chủ đề):</label>
+    <div id="login-themes" class="theme-grid"></div>
+
+    <div style="background:rgba(128,128,128,0.1); border-radius:12px; padding:10px 13px; font-size:0.9em; color:var(--muted); margin-bottom:14px;">
+      • Nút <b>💡 Gợi ý</b> dùng tối đa <b>3 lần/câu</b> (mỗi lần giảm <b>50%</b> điểm câu đó).<br>
+      • Hoàn thành không dùng gợi ý hoặc đạt chuỗi đúng liên tiếp 3–5 câu sẽ nhận <b>Huy hiệu Vinh Danh</b>.<br>
+      • Lời giải chi tiết chỉ mở sau khi <b>nộp bài có điểm</b> và bấm <b>Xem lại bài làm</b>.
+    </div>
+
+    <div id="login-err" class="err-msg hidden"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+      <button id="btn-start" class="btn btn-primary" style="min-width:220px; font-size:1.05em;">🚀 Bắt đầu làm bài</button>
+      <button id="btn-bgm-login" class="btn btn-secondary">🔊 Nhạc nền: Bật</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH LÀM BÀI / XEM LẠI -->
+  <div id="screen-quiz" class="hidden">
+    <div class="hud">
+      <div class="hud-pills">
+        <span class="pill" id="hud-student">👤</span>
+        <span class="pill" id="hud-timer">⏱ 00:00</span>
+        <span class="pill" id="hud-progress">📝 0/22</span>
+        <span class="pill" id="hud-hints">💡 0</span>
+      </div>
+      <div class="hud-controls">
+        <select id="hud-theme-select" aria-label="Chọn chủ đề"></select>
+        <button id="btn-bgm" class="btn btn-secondary" style="padding:6px 11px; font-size:0.86em;">🔊 Nhạc</button>
+        <button id="btn-sfx" class="btn btn-secondary" style="padding:6px 11px; font-size:0.86em;">🔔 Âm</button>
+      </div>
+    </div>
+
+    <!-- Thanh điều khiển khi ở chế độ XEM LẠI -->
+    <div id="review-bar" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3 style="margin:0;">📖 Chế độ xem lại &amp; Ôn tập câu sai / dùng gợi ý</h3>
+          <div style="font-size:0.88em; color:var(--muted);" id="review-lock-status">Lời giải chi tiết đang khóa. Nhập mật khẩu để mở khóa toàn bộ lời giải.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btn-back-result" class="btn btn-secondary">🏆 Về Bảng Vinh Danh</button>
+        </div>
+      </div>
+
+      <div id="unlock-panel" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center;">
+        <input id="inp-sol-pass" type="password" placeholder="Nhập mật khẩu mở khóa lời giải..." style="max-width:280px;">
+        <button id="btn-unlock-sol" class="btn btn-warn">🔓 Mở khóa toàn bộ lời giải</button>
+        <span id="unlock-err" class="err-msg hidden" style="margin:0;"></span>
+      </div>
+
+      <div class="filter-bar">
+        <button class="btn btn-secondary filter-btn active" data-filter="all">Tất cả (22)</button>
+        <button class="btn btn-secondary filter-btn" data-filter="wrong">❌ Chỉ câu làm sai</button>
+        <button class="btn btn-secondary filter-btn" data-filter="hinted">💡 Câu có dùng gợi ý</button>
+        <button class="btn btn-secondary filter-btn" data-filter="review">🎯 Ôn lại câu sai &amp; dùng gợi ý</button>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div id="submit-bar" class="card" style="text-align:center;">
+      <button id="btn-submit" class="btn btn-ok" style="min-width:240px; font-size:1.06em;">✅ Nộp bài &amp; Chấm điểm</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH BẢNG VINH DANH -->
+  <div id="screen-result" class="card hidden">
+    <div style="text-align:center;">
+      <div style="font-size:2.4em;">🏆</div>
+      <h2 style="margin:4px 0;">BẢNG VINH DANH KẾT QUẢ</h2>
+      <div id="res-student" style="color:var(--muted); font-weight:700;"></div>
+      <div id="res-score" style="font-size:2.8em; font-weight:900; color:var(--accent); margin:10px 0;">0,00 / 10</div>
+      <div id="res-stats" style="font-size:0.95em; color:var(--muted);"></div>
+    </div>
+
+    <div id="res-badges" class="badge-row" style="justify-content:center;"></div>
+
+    <div style="background:rgba(128,128,128,0.1); border-radius:14px; padding:12px 15px; margin:14px 0;">
+      <b>📊 Thống kê chi tiết theo từng phần:</b>
+      <div id="res-part-summary" style="margin-top:6px; font-size:0.94em;"></div>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:16px;">
+      <button id="btn-review" class="btn btn-primary">📖 Xem lại bài làm &amp; Mở khóa lời giải</button>
+      <button id="btn-download-png" class="btn btn-warn">📸 Tải ảnh PNG chứng nhận</button>
+      <button id="btn-retry" class="btn btn-secondary">🔄 Làm lại từ đầu</button>
+    </div>
+
+    <div id="png-preview-box" class="hidden" style="margin-top:16px; text-align:center;">
+      <div style="font-size:0.88em; color:var(--muted); margin-bottom:8px;">Trên iPhone/iPad: nhấn giữ vào ảnh bên dưới và chọn <b>Lưu vào Ảnh</b> để gửi giáo viên.</div>
+      <img id="png-preview-img" alt="Ảnh chứng nhận kết quả" style="max-width:100%; border-radius:12px; border:1px solid var(--border);">
+    </div>
+  </div>
+</div>
+
+<canvas id="cert-canvas" width="1080" height="1380" class="hidden"></canvas>
+
+<script>
+// ==================== CẤU HÌNH CỐ ĐỊNH ====================
+const WATERMARK_TEXT = "Thầy Trình Toán";
+const SOLUTION_PASS = "0342386163";
+const THEMES = [
+  { id: "space", label: "🚀 Vũ trụ" },
+  { id: "ocean", label: "🌊 Đại dương" },
+  { id: "jungle", label: "🌿 Rừng rậm" },
+  { id: "cyber", label: "⚡ Công nghệ" },
+  { id: "kingdom", label: "👑 Vương quốc" },
+  { id: "desert", label: "🏜️ Sa mạc" },
+  { id: "arctic", label: "❄️ Bắc Cực" },
+  { id: "laboratory", label: "🧪 Phòng thí nghiệm" }
+];
+
+// ==================== HÌNH SVG SẠCH (Bản gọn chạy ngay; phiên bản xuất tệp nhúng nguyên bản pdflatex -> dvisvgm) ====================
+const SVGS = {
+  fig_I_1: `<svg viewBox="0 0 320 220" width="320" height="220"><defs><marker id="a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#111"/></marker></defs><line x1="15" y1="140" x2="305" y2="140" stroke="#111" stroke-width="1.4" marker-end="url(#a1)"/><line x1="115" y1="210" x2="115" y2="12" stroke="#111" stroke-width="1.4" marker-end="url(#a1)"/><line x1="15" y1="112" x2="300" y2="112" stroke="#64748b" stroke-dasharray="5,4"/><line x1="143" y1="210" x2="143" y2="15" stroke="#64748b" stroke-dasharray="5,4"/><path d="M22,123 C75,127 110,136 129,198" fill="none" stroke="#1d4ed8" stroke-width="2.2"/><path d="M157,26 C175,92 215,103 292,107" fill="none" stroke="#1d4ed8" stroke-width="2.2"/><circle cx="115" cy="140" r="2.5" fill="#111"/><circle cx="143" cy="140" r="2.5" fill="#111"/><circle cx="115" cy="112" r="2.5" fill="#111"/><text x="297" y="156" font-size="13" font-style="italic">x</text><text x="102" y="22" font-size="13" font-style="italic">y</text><text x="120" y="155" font-size="12" font-style="italic">O</text><text x="148" y="155" font-size="12">1</text><text x="101" y="106" font-size="12">1</text></svg>`,
+  fig_I_4: `<svg viewBox="0 0 320 250" width="320" height="250"><defs><marker id="a4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#111"/></marker></defs><line x1="18" y1="165" x2="305" y2="165" stroke="#111" stroke-width="1.3" marker-end="url(#a4)"/><line x1="110" y1="242" x2="110" y2="12" stroke="#111" stroke-width="1.3" marker-end="url(#a4)"/><line x1="138" y1="240" x2="138" y2="14" stroke="#64748b" stroke-dasharray="5,4"/><line x1="26" y1="249" x2="275" y2="0" stroke="#64748b" stroke-dasharray="5,4"/><path d="M35,246 C72,208 100,192 110,193 C121,195 127,212 131,242" fill="none" stroke="#1d4ed8" stroke-width="2.2"/><path d="M145,15 C149,64 157,80 166,81 C182,81 218,52 268,6" fill="none" stroke="#1d4ed8" stroke-width="2.2"/><text x="292" y="158" font-size="13" font-style="italic">x</text><text x="116" y="22" font-size="13" font-style="italic">y</text><text x="97" y="159" font-size="12" font-style="italic">O</text><text x="142" y="34" font-size="11" fill="#475569">x = 1</text><text x="45" y="218" font-size="11" fill="#475569">y = x</text><text x="163" y="180" font-size="11">2</text><text x="96" y="196" font-size="11">-1</text><text x="98" y="85" font-size="11">3</text></svg>`,
+  fig_I_5: `<svg viewBox="0 0 320 245" width="320" height="245"><defs><marker id="a5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#111"/></marker></defs><line x1="18" y1="122" x2="305" y2="122" stroke="#111" stroke-width="1.3" marker-end="url(#a5)"/><line x1="135" y1="238" x2="135" y2="12" stroke="#111" stroke-width="1.3" marker-end="url(#a5)"/><line x1="205" y1="122" x2="205" y2="176" stroke="#64748b" stroke-dasharray="4,4"/><line x1="135" y1="176" x2="205" y2="176" stroke="#64748b" stroke-dasharray="4,4"/><path d="M90,235 C106,155 120,104 135,104 C158,104 182,176 205,176 C225,176 242,102 256,16" fill="none" stroke="#1d4ed8" stroke-width="2.2"/><circle cx="135" cy="104" r="3" fill="#111"/><circle cx="205" cy="176" r="3" fill="#111"/><circle cx="205" cy="122" r="2.5" fill="#111"/><circle cx="135" cy="176" r="2.5" fill="#111"/><text x="295" y="137" font-size="13" font-style="italic">x</text><text x="142" y="22" font-size="13" font-style="italic">y</text><text x="140" y="136" font-size="12" font-style="italic">O</text><text x="201" y="114" font-size="12">2</text><text x="117" y="180" font-size="12">-3</text><text x="141" y="106" font-size="12">1</text></svg>`,
+  fig_I_6: `<svg viewBox="0 0 380 140" width="380" height="140"><defs><marker id="a6" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#111"/></marker></defs><rect x="8" y="8" width="364" height="124" fill="none" stroke="#111" stroke-width="1.3"/><line x1="8" y1="36" x2="372" y2="36" stroke="#111"/><line x1="8" y1="64" x2="372" y2="64" stroke="#111"/><line x1="66" y1="8" x2="66" y2="132" stroke="#111"/><text x="32" y="26" font-size="13" font-style="italic">x</text><text x="24" y="54" font-size="13" font-style="italic">f'(x)</text><text x="24" y="102" font-size="13" font-style="italic">f(x)</text><text x="74" y="26" font-size="13">-∞</text><text x="158" y="26" font-size="13">-1</text><text x="256" y="26" font-size="13">1</text><text x="342" y="26" font-size="13">+∞</text><text x="116" y="54" font-size="14">-</text><text x="161" y="54" font-size="13">0</text><text x="208" y="54" font-size="14">+</text><text x="256" y="54" font-size="13">0</text><text x="305" y="54" font-size="14">-</text><text x="74" y="82" font-size="13">+∞</text><text x="157" y="122" font-size="13">-1</text><text x="256" y="82" font-size="13">3</text><text x="342" y="122" font-size="13">-∞</text><line x1="95" y1="82" x2="152" y2="114" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#a6)"/><line x1="176" y1="114" x2="250" y2="82" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#a6)"/><line x1="270" y1="82" x2="338" y2="114" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#a6)"/></svg>`,
+  fig_I_8: `<svg viewBox="0 0 260 165" width="260" height="165"><polygon points="40,42 175,42 222,18 87,18" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="40,42 48,142 183,142 230,118 222,18" fill="none" stroke="#111" stroke-width="1.5"/><line x1="175" y1="42" x2="183" y2="142" stroke="#111" stroke-width="1.5"/><polyline points="48,142 95,118 230,118" fill="none" stroke="#64748b" stroke-dasharray="5,4"/><line x1="87" y1="18" x2="95" y2="118" stroke="#64748b" stroke-dasharray="5,4"/><g fill="#111" font-size="13" font-style="italic"><text x="76" y="14">A</text><text x="24" y="46">B</text><text x="174" y="36">C</text><text x="226" y="18">D</text><text x="99" y="113">A'</text><text x="34" y="156">B'</text><text x="180" y="158">C'</text><text x="234" y="123">D'</text></g></svg>`,
+  fig_II_2_sol: `<svg viewBox="0 0 300 180" width="300" height="180"><rect x="30" y="22" width="230" height="128" fill="none" stroke="#111" stroke-width="1.5"/><line x1="174" y1="22" x2="174" y2="150" stroke="#111" stroke-width="1.3"/><line x1="30" y1="150" x2="260" y2="22" stroke="#1d4ed8" stroke-width="2.2"/><circle cx="174" cy="70" r="3.5" fill="#ef4444"/><g fill="#111" font-size="12" font-style="italic"><text x="17" y="162">D</text><text x="170" y="165">C</text><text x="262" y="162">B</text><text x="15" y="18">D'</text><text x="169" y="16">C'</text><text x="262" y="18">B'</text><text x="180" y="75" fill="#ef4444">M</text></g><text x="98" y="166" font-size="12">5</text><text x="214" y="166" font-size="12">3</text><text x="14" y="90" font-size="12">6</text></svg>`,
+  fig_III_4_sol: `<svg viewBox="0 0 240 210" width="240" height="210"><defs><marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#1d4ed8"/></marker><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/></marker></defs><polygon points="132,26 205,66 44,72" fill="none" stroke="#64748b" stroke-dasharray="4,4"/><line x1="120" y1="54" x2="120" y2="145" stroke="#64748b" stroke-dasharray="4,4"/><line x1="120" y1="145" x2="132" y2="26" stroke="#111"/><line x1="120" y1="145" x2="205" y2="66" stroke="#111"/><line x1="120" y1="145" x2="44" y2="72" stroke="#111"/><line x1="120" y1="145" x2="126" y2="84" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ab)"/><line x1="120" y1="145" x2="164" y2="104" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ab)"/><line x1="120" y1="145" x2="80" y2="106" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ab)"/><line x1="120" y1="145" x2="120" y2="198" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar)"/><circle cx="120" cy="145" r="3" fill="#111"/><g font-size="12" font-style="italic"><text x="129" y="19">A</text><text x="209" y="70">B</text><text x="31" y="76">C</text><text x="126" y="156">S</text><text x="131" y="88" fill="#1d4ed8">F₁</text><text x="169" y="114" fill="#1d4ed8">F₂</text><text x="64" y="116" fill="#1d4ed8">F₃</text><text x="127" y="194" fill="#dc2626">P</text></g></svg>`,
+  fig_III_5_sol: `<svg viewBox="0 0 280 62" width="280" height="62"><line x1="30" y1="34" x2="250" y2="34" stroke="#111" stroke-width="2"/><circle cx="30" cy="34" r="3.5" fill="#111"/><circle cx="118" cy="34" r="3.5" fill="#1d4ed8"/><circle cx="250" cy="34" r="3.5" fill="#111"/><g font-size="13" font-style="italic"><text x="26" y="54">I</text><text x="112" y="54" fill="#1d4ed8">M</text><text x="245" y="54">C</text></g><text x="70" y="23" font-size="13">2</text><text x="180" y="23" font-size="13">3</text></svg>`
+};
+
+// ==================== NGÂN HÀNG 22 CÂU HỎI (CHUẨN XÁC 100%) ====================
+const QUESTIONS = [
+  // --- PHẦN I (12 câu, mỗi câu 0.25 điểm = 3.0 điểm) ---
+  {
+    id:"I1", part:1, num:1, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Cho hàm số <span class="math"><i>y</i> = <span class="frac"><span class="num"><i>ax</i> + <i>b</i></span><span class="den"><i>cx</i> + <i>d</i></span></span></span> (với <span class="math"><i>c</i> ≠ 0, <i>ad</i> − <i>bc</i> ≠ 0</span>) có đồ thị như hình vẽ. Tâm đối xứng của đồ thị hàm số là`,
+    svg:"fig_I_1",
+    options:[`<span class="math"><i>I</i>(1; 0)</span>`,`<span class="math"><i>I</i>(1; −1)</span>`,`<span class="math"><i>I</i>(−1; 1)</span>`,`<span class="math"><i>I</i>(1; 1)</span>`],
+    answer:3,
+    hints:[
+      "Gợi ý 1: Nhớ lại vị trí tâm đối xứng của đồ thị hàm phân thức bậc nhất trên bậc nhất theo hai đường tiệm cận.",
+      "Gợi ý 2: Tâm đối xứng I là giao điểm của đường tiệm cận đứng x = x₀ và đường tiệm cận ngang y = y₀.",
+      "Gợi ý 3: Đọc phương trình đường thẳng đứng nét đứt và đường thẳng ngang nét đứt trên hình vẽ rồi ghép thành tọa độ I(x₀; y₀)."
+    ],
+    solution:`Từ đồ thị, đường tiệm cận đứng là <span class="math"><i>x</i> = 1</span> và đường tiệm cận ngang là <span class="math"><i>y</i> = 1</span>. Giao điểm của hai đường tiệm cận là <span class="math"><i>I</i>(1; 1)</span>, đó chính là tâm đối xứng của đồ thị hàm số. <b>Chọn D.</b>`
+  },
+  {
+    id:"I2", part:1, num:2, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Trong không gian <span class="math"><i>Oxyz</i></span>, cho hai véc-tơ <span class="math"><span class="vec"><i>a</i></span> = (1; 2; −2)</span> và <span class="math"><span class="vec"><i>b</i></span> = (3; −1; 2)</span>. Tích vô hướng của <span class="math"><span class="vec"><i>a</i></span></span> và <span class="math"><span class="vec"><i>b</i></span></span> bằng`,
+    options:[`5`,`−5`,`−3`,`1`],
+    answer:2,
+    hints:[
+      "Gợi ý 1: Sử dụng biểu thức tọa độ của tích vô hướng hai véc-tơ trong không gian Oxyz.",
+      "Gợi ý 2: Với a = (a₁; a₂; a₃) và b = (b₁; b₂; b₃), ta có a · b = a₁b₁ + a₂b₂ + a₃b₃.",
+      "Gợi ý 3: Tính lần lượt 1·3, 2·(−1), (−2)·2 rồi cộng ba kết quả lại (chú ý dấu âm)."
+    ],
+    solution:`Ta có <span class="math"><span class="vec"><i>a</i></span> · <span class="vec"><i>b</i></span> = 1·3 + 2·(−1) + (−2)·2 = 3 − 2 − 4 = −3</span>. <b>Chọn C.</b>`
+  },
+  {
+    id:"I3", part:1, num:3, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Kết quả điều tra tổng thu nhập trong năm 2026 của một số hộ gia đình ở thành phố Hải Phòng được ghi lại ở bảng sau:
+    <div class="data-table"><table><tr><th>Tổng thu nhập (triệu đồng)</th><th>[200; 250)</th><th>[250; 300)</th><th>[300; 350)</th><th>[350; 400)</th><th>[400; 450)</th></tr><tr><td><b>Số hộ gia đình</b></td><td>24</td><td>62</td><td>34</td><td>21</td><td>9</td></tr></table></div>
+    Giá trị đại diện của nhóm <span class="math">[250; 300)</span> là`,
+    options:[`275`,`225`,`250`,`62`],
+    answer:0,
+    hints:[
+      "Gợi ý 1: Nhớ lại định nghĩa giá trị đại diện của một nhóm trong mẫu số liệu ghép nhóm (không phụ thuộc tần số).",
+      "Gợi ý 2: Giá trị đại diện của nhóm [uᵢ; uᵢ₊₁) là trung bình cộng hai đầu mút: cᵢ = (uᵢ + uᵢ₊₁)/2.",
+      "Gợi ý 3: Thay uᵢ = 250 và uᵢ₊₁ = 300 vào công thức rồi chia cho 2."
+    ],
+    solution:`Giá trị đại diện của nhóm <span class="math">[250; 300)</span> là <span class="math"><span class="frac"><span class="num">250 + 300</span><span class="den">2</span></span> = 275</span>. <b>Chọn A.</b>`
+  },
+  {
+    id:"I4", part:1, num:4, type:"mcq", level:"Thông hiểu", maxScore:0.25,
+    prompt:`Đường cong ở hình dưới đây là đồ thị của hàm số`,
+    svg:"fig_I_4",
+    options:[
+      `<span class="math"><i>y</i> = <span class="frac"><span class="num"><i>x</i><sup>2</sup> − <i>x</i> + 1</span><span class="den"><i>x</i> − 1</span></span></span>`,
+      `<span class="math"><i>y</i> = <span class="frac"><span class="num"><i>x</i><sup>2</sup> − 4<i>x</i> + 5</span><span class="den"><i>x</i> − 2</span></span></span>`,
+      `<span class="math"><i>y</i> = <span class="frac"><span class="num"><i>x</i><sup>2</sup> − 4<i>x</i> − 1</span><span class="den"><i>x</i> + 1</span></span></span>`,
+      `<span class="math"><i>y</i> = <span class="frac"><span class="num">−<i>x</i><sup>2</sup> + <i>x</i> − 1</span><span class="den"><i>x</i> + 2</span></span></span>`
+    ],
+    answer:0,
+    hints:[
+      "Gợi ý 1: Dựa vào các đường tiệm cận (tiệm cận đứng và tiệm cận xiên) trên hình vẽ để loại trừ phương án.",
+      "Gợi ý 2: Tiệm cận đứng là nghiệm của mẫu thức; tiệm cận xiên là thương của phép chia đa thức tử cho mẫu.",
+      "Gợi ý 3: Hình vẽ có tiệm cận đứng x = 1 nên mẫu phải có dạng x − 1; kiểm tra thêm tiệm cận xiên y = x và giao trục tung (0; −1)."
+    ],
+    solution:`Đồ thị có tiệm cận đứng <span class="math"><i>x</i> = 1</span> và tiệm cận xiên <span class="math"><i>y</i> = <i>x</i></span>. Các phương án B, C, D lần lượt có tiệm cận đứng <span class="math"><i>x</i> = 2, <i>x</i> = −1, <i>x</i> = −2</span> nên bị loại. Hàm số <span class="math"><i>y</i> = <span class="frac"><span class="num"><i>x</i><sup>2</sup> − <i>x</i> + 1</span><span class="den"><i>x</i> − 1</span></span> = <i>x</i> + <span class="frac"><span class="num">1</span><span class="den"><i>x</i> − 1</span></span></span> thỏa mãn hoàn toàn. <b>Chọn A.</b>`
+  },
+  {
+    id:"I5", part:1, num:5, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Cho hàm số bậc ba <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> có đồ thị như hình vẽ dưới đây. Giá trị cực tiểu của hàm số đã cho là`,
+    svg:"fig_I_5",
+    options:[`1`,`−3`,`0`,`2`],
+    answer:1,
+    hints:[
+      "Gợi ý 1: Phân biệt rõ “điểm cực tiểu của hàm số” (x_CT) và “giá trị cực tiểu của hàm số” (y_CT).",
+      "Gợi ý 2: Giá trị cực tiểu là tung độ y_CT của điểm đáy cục bộ trên đồ thị.",
+      "Gợi ý 3: Xác định điểm lõm thấp nhất cục bộ có nét dóng trên hình vẽ rồi đọc giá trị tương ứng trên trục tung Oy."
+    ],
+    solution:`Điểm cực tiểu của đồ thị hàm số là <span class="math">(2; −3)</span>, suy ra giá trị cực tiểu của hàm số là <span class="math"><i>y</i><sub>CT</sub> = −3</span>. <b>Chọn B.</b>`
+  },
+  {
+    id:"I6", part:1, num:6, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Cho hàm số <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> có bảng biến thiên dưới đây. Hàm số đã cho đồng biến trên khoảng`,
+    svg:"fig_I_6",
+    options:[`<span class="math">(−∞; −1)</span>`,`<span class="math">(−1; 3)</span>`,`<span class="math">(1; +∞)</span>`,`<span class="math">(−1; 1)</span>`],
+    answer:3,
+    hints:[
+      "Gợi ý 1: Khoảng đồng biến luôn được đọc ở dòng x ứng với dấu của đạo hàm f'(x).",
+      "Gợi ý 2: Hàm số đồng biến trên khoảng (a; b) khi f'(x) > 0 với mọi x ∈ (a; b) (tránh nhầm sang dòng giá trị f(x)).",
+      "Gợi ý 3: Tìm ô mang dấu “+” ở dòng f'(x) rồi dóng thẳng lên dòng x để đọc hai đầu mút."
+    ],
+    solution:`Từ bảng biến thiên, <span class="math"><i>f</i>'(<i>x</i>) &gt; 0</span> với mọi <span class="math"><i>x</i> ∈ (−1; 1)</span> nên hàm số đồng biến trên <span class="math">(−1; 1)</span>. (Lưu ý <span class="math">(−1; 3)</span> là khoảng giá trị của <span class="math"><i>f</i>(<i>x</i>)</span>). <b>Chọn D.</b>`
+  },
+  {
+    id:"I7", part:1, num:7, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Trong không gian <span class="math"><i>Oxyz</i></span>, cho hai điểm <span class="math"><i>A</i>(1; −4; 4)</span> và <span class="math"><i>B</i>(3; 2; −2)</span>. Tọa độ trung điểm của đoạn thẳng <span class="math"><i>AB</i></span> là`,
+    options:[`<span class="math">(2; −1; −1)</span>`,`<span class="math">(2; −1; 1)</span>`,`<span class="math">(1; 3; −3)</span>`,`<span class="math">(2; 1; −1)</span>`],
+    answer:1,
+    hints:[
+      "Gợi ý 1: Sử dụng công thức tọa độ trung điểm của đoạn thẳng trong không gian Oxyz.",
+      "Gợi ý 2: Trung điểm M của AB có tọa độ M((x_A + x_B)/2; (y_A + y_B)/2; (z_A + z_B)/2).",
+      "Gợi ý 3: Tính lần lượt (1 + 3)/2, (−4 + 2)/2 và (4 − 2)/2."
+    ],
+    solution:`Tọa độ trung điểm <span class="math"><i>M</i></span> của <span class="math"><i>AB</i></span> là <span class="math"><i>M</i>(<span class="frac"><span class="num">1+3</span><span class="den">2</span></span>; <span class="frac"><span class="num">−4+2</span><span class="den">2</span></span>; <span class="frac"><span class="num">4−2</span><span class="den">2</span></span>) = (2; −1; 1)</span>. <b>Chọn B.</b>`
+  },
+  {
+    id:"I8", part:1, num:8, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Cho hình hộp <span class="math"><i>ABCD</i>.<i>A</i>'<i>B</i>'<i>C</i>'<i>D</i>'</span>. Ta có <span class="math"><span class="vec"><i>AB</i></span> + <span class="vec"><i>AD</i></span></span> bằng`,
+    svg:"fig_I_8",
+    options:[`<span class="math"><span class="vec"><i>A</i>'<i>C</i></span></span>`,`<span class="math"><span class="vec"><i>AC</i>'</span></span>`,`<span class="math"><span class="vec">0</span></span>`,`<span class="math"><span class="vec"><i>AC</i></span></span>`],
+    answer:3,
+    hints:[
+      "Gợi ý 1: Xét mặt đáy ABCD của hình hộp ABCD.A'B'C'D'.",
+      "Gợi ý 2: Mọi mặt của hình hộp là hình bình hành; áp dụng quy tắc hình bình hành cho hai véc-tơ chung gốc A.",
+      "Gợi ý 3: Trong hình bình hành ABCD, tổng hai véc-tơ cạnh xuất phát từ A bằng véc-tơ đường chéo xuất phát từ A."
+    ],
+    solution:`Vì <span class="math"><i>ABCD</i></span> là hình bình hành nên theo quy tắc hình bình hành, <span class="math"><span class="vec"><i>AB</i></span> + <span class="vec"><i>AD</i></span> = <span class="vec"><i>AC</i></span></span>. <b>Chọn D.</b>`
+  },
+  {
+    id:"I9", part:1, num:9, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Trong không gian <span class="math"><i>Oxyz</i></span>, cho <span class="math"><span class="vec"><i>u</i></span> = 2<span class="vec"><i>i</i></span> − 3<span class="vec"><i>j</i></span> + <span class="vec"><i>k</i></span></span>. Tọa độ của <span class="math"><span class="vec"><i>u</i></span></span> là`,
+    options:[`<span class="math">(2; −3; 0)</span>`,`<span class="math">(−3; 2; 1)</span>`,`<span class="math">(2; −3; 1)</span>`,`<span class="math">(−2; 3; −1)</span>`],
+    answer:2,
+    hints:[
+      "Gợi ý 1: Dựa vào định nghĩa tọa độ véc-tơ theo bộ ba véc-tơ đơn vị i, j, k.",
+      "Gợi ý 2: Nếu u = xi + yj + zk thì u = (x; y; z).",
+      "Gợi ý 3: Đọc đúng thứ tự các hệ số trước i, j, k (chú ý +k có hệ số là 1)."
+    ],
+    solution:`Vì <span class="math"><span class="vec"><i>u</i></span> = 2<span class="vec"><i>i</i></span> − 3<span class="vec"><i>j</i></span> + 1<span class="vec"><i>k</i></span></span> nên tọa độ của <span class="math"><span class="vec"><i>u</i></span></span> là <span class="math">(2; −3; 1)</span>. <b>Chọn C.</b>`
+  },
+  {
+    id:"I10", part:1, num:10, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Khảo sát thời gian xem điện thoại trong ngày của học sinh lớp 12A thu được mẫu số liệu ghép nhóm sau:
+    <div class="data-table"><table><tr><th>Thời gian (phút)</th><th>[0; 20)</th><th>[20; 40)</th><th>[40; 60)</th><th>[60; 80)</th><th>[80; 100)</th></tr><tr><td><b>Số học sinh</b></td><td>5</td><td>9</td><td>12</td><td>10</td><td>6</td></tr></table></div>
+    Nhóm chứa mốt trong bảng số liệu trên là`,
+    options:[`<span class="math">[0; 20)</span>`,`<span class="math">[40; 60)</span>`,`<span class="math">[60; 80)</span>`,`<span class="math">[20; 40)</span>`],
+    answer:1,
+    hints:[
+      "Gợi ý 1: Nhớ lại định nghĩa nhóm chứa mốt của mẫu số liệu ghép nhóm.",
+      "Gợi ý 2: Nhóm chứa mốt là nhóm có tần số (số học sinh) lớn nhất.",
+      "Gợi ý 3: So sánh các tần số 5, 9, 12, 10, 6 để tìm số lớn nhất rồi đọc tên nhóm phía trên."
+    ],
+    solution:`Tần số lớn nhất trong bảng là <span class="math">12</span>, tương ứng với nhóm <span class="math">[40; 60)</span>. Vậy nhóm chứa mốt là <span class="math">[40; 60)</span>. <b>Chọn B.</b>`
+  },
+  {
+    id:"I11", part:1, num:11, type:"mcq", level:"Thông hiểu", maxScore:0.25,
+    prompt:`Giá trị lớn nhất của hàm số <span class="math"><i>y</i> = <i>x</i><sup>3</sup> − 3<i>x</i> + 2</span> trên đoạn <span class="math">[0; 2]</span> bằng`,
+    options:[`4`,`0`,`2`,`5`],
+    answer:0,
+    hints:[
+      "Gợi ý 1: Dùng quy tắc tìm giá trị lớn nhất của hàm số liên tục trên một đoạn bằng đạo hàm.",
+      "Gợi ý 2: Tính y', giải y' = 0 lọc nghiệm thuộc (0; 2), rồi so sánh y tại hai đầu mút và nghiệm vừa lọc.",
+      "Gợi ý 3: Tính y' = 3x² − 3 = 0 ⇒ nghiệm thuộc (0; 2) là x = 1; tính y(0), y(1), y(2) và chọn giá trị lớn nhất."
+    ],
+    solution:`Ta có <span class="math"><i>y</i>' = 3<i>x</i><sup>2</sup> − 3 = 0 ⇔ <i>x</i> = 1 ∈ (0; 2)</span> hoặc <span class="math"><i>x</i> = −1 ∉ (0; 2)</span>. Tính <span class="math"><i>y</i>(0) = 2</span>, <span class="math"><i>y</i>(1) = 0</span>, <span class="math"><i>y</i>(2) = 4</span>. Vậy giá trị lớn nhất bằng <span class="math">4</span>. <b>Chọn A.</b>`
+  },
+  {
+    id:"I12", part:1, num:12, type:"mcq", level:"Nhận biết", maxScore:0.25,
+    prompt:`Tiệm cận ngang của đồ thị hàm số <span class="math"><i>y</i> = <span class="frac"><span class="num">3<i>x</i> + 1</span><span class="den"><i>x</i> − 2</span></span></span> là`,
+    options:[`<span class="math"><i>y</i> = 1</span>`,`<span class="math"><i>y</i> = 2</span>`,`<span class="math"><i>y</i> = −<span class="frac"><span class="num">1</span><span class="den">2</span></span></span>`,`<span class="math"><i>y</i> = 3</span>`],
+    answer:3,
+    hints:[
+      "Gợi ý 1: Tính giới hạn của hàm số khi x → +∞ và x → −∞.",
+      "Gợi ý 2: Đồ thị hàm y = (ax + b)/(cx + d) (c ≠ 0, ad − bc ≠ 0) có tiệm cận ngang là y = a/c.",
+      "Gợi ý 3: Xác định hệ số của x ở tử là a = 3 và ở mẫu là c = 1 rồi lập tỉ số a/c."
+    ],
+    solution:`Ta có <span class="math">lim<sub><i>x</i>→±∞</sub> <span class="frac"><span class="num">3<i>x</i> + 1</span><span class="den"><i>x</i> − 2</span></span> = 3</span> nên đường thẳng <span class="math"><i>y</i> = 3</span> là tiệm cận ngang. <b>Chọn D.</b>`
+  },
+
+  // --- PHẦN II (4 câu Đúng/Sai, mỗi câu tối đa 1.0 điểm theo thang CV 764: 1 ý=0.1, 2 ý=0.25, 3 ý=0.5, 4 ý=1.0) ---
+  {
+    id:"II1", part:2, num:1, type:"tf", level:"Thông hiểu", maxScore:1.0,
+    prompt:`Trong không gian <span class="math"><i>Oxyz</i></span>, cho tam giác <span class="math"><i>ABC</i></span> với <span class="math"><i>A</i>(2; 2; 0)</span>, <span class="math"><i>B</i>(4; 3; −2)</span> và <span class="math"><i>C</i>(3; −2; 2)</span>.`,
+    statements:[
+      { key:"a", text:`<span class="math"><span class="vec"><i>AB</i></span> = (2; 1; −2)</span>.`, ans:true },
+      { key:"b", text:`Trọng tâm của tam giác <span class="math"><i>ABC</i></span> là <span class="math"><i>G</i>(3; 1; 0)</span>.`, ans:true },
+      { key:"c", text:`Tọa độ điểm <span class="math"><i>D</i></span> để tứ giác <span class="math"><i>ABCD</i></span> là hình bình hành là <span class="math"><i>D</i>(5; −1; 0)</span>.`, ans:false },
+      { key:"d", text:`Gọi điểm <span class="math"><i>E</i>(<i>a</i>; <i>b</i>; <i>c</i>)</span> là giao điểm của đường thẳng <span class="math"><i>BC</i></span> với mặt phẳng <span class="math">(<i>Oxy</i>)</span>, khi đó <span class="math"><i>a</i> + <i>b</i> + <i>c</i> = 8</span>.`, ans:false }
+    ],
+    hints:[
+      "Gợi ý 1: Vận dụng công thức tọa độ véc-tơ nối hai điểm, trọng tâm tam giác, điều kiện hình bình hành và giao với mặt phẳng (Oxy).",
+      "Gợi ý 2: ABCD là hình bình hành ⇔ AB = DC (chú ý đúng thứ tự đỉnh); điểm E ∈ (Oxy) ⇔ z_E = 0 và BE = k·BC.",
+      "Gợi ý 3: Tính D = A + C − B ở ý c); ở ý d) vì z_B = −2 và z_C = 2 nên E chính là trung điểm đoạn BC, từ đó tính a + b + c."
+    ],
+    solution:`
+      • <b>a) Đúng:</b> <span class="math"><span class="vec"><i>AB</i></span> = (4 − 2; 3 − 2; −2 − 0) = (2; 1; −2)</span>.<br>
+      • <b>b) Đúng:</b> <span class="math"><i>G</i>(<span class="frac"><span class="num">2+4+3</span><span class="den">3</span></span>; <span class="frac"><span class="num">2+3−2</span><span class="den">3</span></span>; <span class="frac"><span class="num">0−2+2</span><span class="den">3</span></span>) = (3; 1; 0)</span>.<br>
+      • <b>c) Sai:</b> <span class="math"><i>ABCD</i></span> là hình bình hành ⇔ <span class="math"><span class="vec"><i>AB</i></span> = <span class="vec"><i>DC</i></span> ⇒ <i>D</i> = <i>A</i> + <i>C</i> − <i>B</i> = (1; −3; 4) ≠ (5; −1; 0)</span>.<br>
+      • <b>d) Sai:</b> <span class="math"><i>E</i> ∈ (<i>Oxy</i>) ⇒ <i>c</i> = 0</span>. Từ <span class="math"><span class="vec"><i>BE</i></span> = <i>k</i><span class="vec"><i>BC</i></span></span> với <span class="math"><i>z<sub>B</sub></i> = −2, <i>z<sub>C</sub></i> = 2</span> ta được <span class="math"><i>k</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span></span>, suy ra <span class="math"><i>E</i>(<span class="frac"><span class="num">7</span><span class="den">2</span></span>; <span class="frac"><span class="num">1</span><span class="den">2</span></span>; 0)</span> và <span class="math"><i>a</i> + <i>b</i> + <i>c</i> = 4 ≠ 8</span>.`
+  },
+  {
+    id:"II2", part:2, num:2, type:"tf", level:"Vận dụng", maxScore:1.0,
+    prompt:`Trong không gian <span class="math"><i>Oxyz</i></span>, cho hình hộp chữ nhật <span class="math"><i>ABCD</i>.<i>A</i>'<i>B</i>'<i>C</i>'<i>D</i>'</span> có đỉnh <span class="math"><i>A</i></span> trùng với gốc tọa độ <span class="math"><i>O</i></span>, đồng thời tọa độ các điểm <span class="math"><i>B</i>(5; 0; 0)</span>, <span class="math"><i>D</i>(0; 3; 0)</span> và <span class="math"><i>A</i>'(0; 0; 6)</span>.`,
+    statements:[
+      { key:"a", text:`<span class="math"><span class="vec"><i>AB</i></span> + <span class="vec"><i>AD</i></span> + <span class="vec"><i>AA</i>'</span> = <span class="vec"><i>AC</i>'</span></span>.`, ans:true },
+      { key:"b", text:`<span class="math"><span class="vec"><i>AA</i>'</span> · <span class="vec"><i>BD</i></span> = 0</span>.`, ans:true },
+      { key:"c", text:`<span class="math"><i>AC</i> = 8</span>.`, ans:false },
+      { key:"d", text:`Điểm <span class="math"><i>M</i></span> di động trên cạnh <span class="math"><i>CC</i>'</span>, khi đó <span class="math"><i>MD</i> + <i>MB</i>'</span> nhỏ nhất bằng <span class="math">10</span>.`, ans:true }
+    ],
+    hints:[
+      "Gợi ý 1: Dùng quy tắc hình hộp, tính vuông góc giữa cạnh bên và đáy, độ dài đường chéo đáy và kỹ thuật trải phẳng mặt bên.",
+      "Gợi ý 2: C(5; 3; 0), B'(5; 0; 6). Điểm M(5; 3; z) ∈ CC' (0 ≤ z ≤ 6) nên MD + MB' = √(5² + z²) + √(3² + (6 − z)²).",
+      "Gợi ý 3: Ở ý d), trải phẳng hai mặt (CDD'C') và (CBB'C') quanh cạnh CC' thành hình chữ nhật kích thước (5 + 3) × 6, đoạn thẳng DB' là giá trị nhỏ nhất."
+    ],
+    solSvg:"fig_II_2_sol",
+    solution:`
+      • <b>a) Đúng:</b> Theo quy tắc hình hộp, <span class="math"><span class="vec"><i>AB</i></span> + <span class="vec"><i>AD</i></span> + <span class="vec"><i>AA</i>'</span> = <span class="vec"><i>AC</i>'</span></span>.<br>
+      • <b>b) Đúng:</b> <span class="math"><span class="vec"><i>AA</i>'</span> = (0; 0; 6)</span> và <span class="math"><span class="vec"><i>BD</i></span> = (−5; 3; 0)</span> nên tích vô hướng bằng <span class="math">0</span>.<br>
+      • <b>c) Sai:</b> <span class="math"><i>C</i>(5; 3; 0) ⇒ <i>AC</i> = <span class="sqrt"><span>5<sup>2</sup> + 3<sup>2</sup></span></span> = <span class="sqrt"><span>34</span></span> ≠ 8</span>.<br>
+      • <b>d) Đúng:</b> Với <span class="math"><i>M</i>(5; 3; <i>z</i>) ∈ <i>CC</i>'</span> (<span class="math">0 ≤ <i>z</i> ≤ 6</span>), trải phẳng hai mặt bên như hình vẽ (hoặc dùng bất đẳng thức véc-tơ): <span class="math"><i>MD</i> + <i>MB</i>' = <span class="sqrt"><span>5<sup>2</sup> + <i>z</i><sup>2</sup></span></span> + <span class="sqrt"><span>3<sup>2</sup> + (6 − <i>z</i>)<sup>2</sup></span></span> ≥ <span class="sqrt"><span>(5 + 3)<sup>2</sup> + 6<sup>2</sup></span></span> = 10</span>. Dấu bằng tại <span class="math"><i>z</i> = <span class="frac"><span class="num">15</span><span class="den">4</span></span> ∈ [0; 6]</span>.`
+  },
+  {
+    id:"II3", part:2, num:3, type:"tf", level:"Thông hiểu", maxScore:1.0,
+    prompt:`Thống kê thời gian tự học ở nhà mỗi ngày của 40 học sinh lớp 12T, ta được bảng mẫu số liệu ghép nhóm sau:
+    <div class="data-table"><table><tr><th>Thời gian (phút)</th><th>[0; 30)</th><th>[30; 60)</th><th>[60; 90)</th><th>[90; 120)</th><th>[120; 150)</th></tr><tr><td><b>Số học sinh</b></td><td>4</td><td>10</td><td>12</td><td>9</td><td>5</td></tr></table></div>`,
+    statements:[
+      { key:"a", text:`Cỡ mẫu của mẫu số liệu ghép nhóm trên là <span class="math">40</span>.`, ans:true },
+      { key:"b", text:`Khoảng biến thiên của mẫu số liệu ghép nhóm trên bằng <span class="math">30</span> phút.`, ans:false },
+      { key:"c", text:`Thời gian tự học trung bình của học sinh lớp 12T lớn hơn <span class="math">80</span> phút mỗi ngày.`, ans:false },
+      { key:"d", text:`Độ lệch chuẩn của mẫu số liệu ghép nhóm trên <i>(làm tròn đến hàng phần mười)</i> là <span class="math">35,2</span> phút.`, ans:true }
+    ],
+    hints:[
+      "Gợi ý 1: Tính đầy đủ cỡ mẫu n, khoảng biến thiên R, số trung bình x̄, phương sai s² và độ lệch chuẩn s.",
+      "Gợi ý 2: R = đầu mút cuối − đầu mút đầu; s² = (1/n)∑mᵢcᵢ² − (x̄)²; s = √(s²).",
+      "Gợi ý 3: Các giá trị đại diện là 15, 45, 75, 105, 135; giữ phân số chính xác cho x̄ và s² trước khi khai căn làm tròn."
+    ],
+    solution:`Các giá trị đại diện là <span class="math">15; 45; 75; 105; 135</span>.<br>
+      • <b>a) Đúng:</b> Cỡ mẫu <span class="math"><i>n</i> = 4 + 10 + 12 + 9 + 5 = 40</span>.<br>
+      • <b>b) Sai:</b> Khoảng biến thiên <span class="math"><i>R</i> = 150 − 0 = 150</span> phút (<span class="math">30</span> là độ dài mỗi nhóm).<br>
+      • <b>c) Sai:</b> <span class="math"><i>x̄</i> = <span class="frac"><span class="num">4·15 + 10·45 + 12·75 + 9·105 + 5·135</span><span class="den">40</span></span> = <span class="frac"><span class="num">3030</span><span class="den">40</span></span> = 75,75 &lt; 80</span>.<br>
+      • <b>d) Đúng:</b> Phương sai <span class="math"><i>s</i><sup>2</sup> = 6975 − (<span class="frac"><span class="num">303</span><span class="den">4</span></span>)<sup>2</sup> = <span class="frac"><span class="num">19791</span><span class="den">16</span></span> = 1236,9375</span> ⇒ độ lệch chuẩn <span class="math"><i>s</i> ≈ 35,17 ≈ 35,2</span> phút.`
+  },
+  {
+    id:"II4", part:2, num:4, type:"tf", level:"Thông hiểu", maxScore:1.0,
+    prompt:`Một cơ sở kinh doanh ước tính lợi nhuận mỗi tháng (đơn vị: triệu đồng) khi bán <span class="math"><i>x</i></span> tấn sản phẩm là <span class="math"><i>P</i>(<i>x</i>) = −<span class="frac"><span class="num">1</span><span class="den">3</span></span><i>x</i><sup>3</sup> + 7<i>x</i><sup>2</sup> + 15<i>x</i></span>. Vì điều kiện thực tế, cơ sở kinh doanh chỉ nhập về không quá 15 tấn sản phẩm mỗi tháng.`,
+    statements:[
+      { key:"a", text:`Điều kiện của <span class="math"><i>x</i></span> là <span class="math">0 ≤ <i>x</i> ≤ 15</span>.`, ans:true },
+      { key:"b", text:`Đạo hàm của hàm số <span class="math"><i>P</i>(<i>x</i>)</span> là <span class="math"><i>P</i>'(<i>x</i>) = −<i>x</i><sup>2</sup> + 14<i>x</i> + 15</span>.`, ans:true },
+      { key:"c", text:`Hàm số <span class="math"><i>P</i>(<i>x</i>)</span> nghịch biến trên khoảng <span class="math">(0; 15)</span>.`, ans:false },
+      { key:"d", text:`Gọi <span class="math"><i>x</i><sub>0</sub></span> là số tấn sản phẩm bán ra của tháng đạt lợi nhuận lớn nhất, khi đó <span class="math"><i>P</i>(<i>x</i><sub>0</sub>) = 675</span> triệu đồng.`, ans:true }
+    ],
+    hints:[
+      "Gợi ý 1: Khảo sát dấu của đạo hàm P'(x) trên đoạn điều kiện [0; 15] để xác định tính đơn điệu và giá trị lớn nhất.",
+      "Gợi ý 2: Giải P'(x) = 0 tìm hai nghiệm; trong khoảng hai nghiệm tam thức bậc hai mang dấu trái với hệ số a = −1.",
+      "Gợi ý 3: Hai nghiệm của P'(x) = 0 là −1 và 15; suy ra dấu P'(x) trên (0; 15) rồi tính P(15)."
+    ],
+    solution:`
+      • <b>a) Đúng:</b> Số tấn sản phẩm thỏa mãn <span class="math">0 ≤ <i>x</i> ≤ 15</span>.<br>
+      • <b>b) Đúng:</b> <span class="math"><i>P</i>'(<i>x</i>) = −<i>x</i><sup>2</sup> + 14<i>x</i> + 15</span>.<br>
+      • <b>c) Sai:</b> <span class="math"><i>P</i>'(<i>x</i>) = 0 ⇔ <i>x</i> = −1</span> hoặc <span class="math"><i>x</i> = 15</span>. Với mọi <span class="math"><i>x</i> ∈ (0; 15)</span> thì <span class="math"><i>P</i>'(<i>x</i>) &gt; 0</span> nên <span class="math"><i>P</i>(<i>x</i>)</span> <b>đồng biến</b> trên <span class="math">(0; 15)</span>.<br>
+      • <b>d) Đúng:</b> Hàm đồng biến trên <span class="math">[0; 15]</span> nên đạt GTLN tại <span class="math"><i>x</i><sub>0</sub> = 15</span>, với <span class="math"><i>P</i>(15) = −1125 + 1575 + 225 = 675</span> triệu đồng.`
+  },
+
+  // --- PHẦN III (6 câu Trả lời ngắn, mỗi câu 0.5 điểm = 3.0 điểm) ---
+  {
+    id:"III1", part:3, num:1, type:"short", level:"Thông hiểu", maxScore:0.5,
+    prompt:`Một khinh khí cầu đang bay trên không trung được ước tính độ cao <span class="math"><i>h</i>(<i>t</i>)</span> (tính bằng km) so với mặt đất vào thời điểm <span class="math"><i>t</i></span> (đơn vị giờ) được cho bởi công thức <span class="math"><i>h</i>(<i>t</i>) = −<i>t</i><sup>3</sup> + <span class="frac"><span class="num">3</span><span class="den">2</span></span><i>t</i><sup>2</sup></span>, <span class="math">0 ≤ <i>t</i> ≤ <span class="frac"><span class="num">3</span><span class="den">2</span></span></span>. Khinh khí cầu đạt độ cao lớn nhất so với mặt đất là <span class="math"><i>a</i></span> (km). Tìm <span class="math"><i>a</i></span>.`,
+    answer:"0,5",
+    hints:[
+      "Gợi ý 1: Quy bài toán về tìm giá trị lớn nhất của hàm số h(t) trên đoạn [0; 3/2].",
+      "Gợi ý 2: Tính h'(t), tìm nghiệm thuộc khoảng (0; 3/2) rồi so sánh giá trị h tại hai đầu mút và điểm tới hạn.",
+      "Gợi ý 3: Giải h'(t) = −3t² + 3t = 0 được t = 0 và t = 1; tính h(0), h(1), h(3/2) và viết kết quả dưới dạng số thập phân dùng dấu phẩy."
+    ],
+    solution:`Ta có <span class="math"><i>h</i>'(<i>t</i>) = −3<i>t</i><sup>2</sup> + 3<i>t</i> = 0 ⇔ <i>t</i> = 0</span> hoặc <span class="math"><i>t</i> = 1 ∈ (0; <span class="frac"><span class="num">3</span><span class="den">2</span></span>)</span>. Tính <span class="math"><i>h</i>(0) = 0</span>, <span class="math"><i>h</i>(1) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> = 0,5</span>, <span class="math"><i>h</i>(<span class="frac"><span class="num">3</span><span class="den">2</span></span>) = 0</span>. Vậy độ cao lớn nhất là <b>0,5</b> km.`
+  },
+  {
+    id:"III2", part:3, num:2, type:"short", level:"Vận dụng", maxScore:0.5,
+    prompt:`Ông An muốn xây một bể chứa nước dạng hình hộp chữ nhật không nắp, có đáy là hình vuông với thể tích bằng <span class="math">4</span> m<sup>3</sup>. Chi phí xây mỗi mét vuông là <span class="math">600</span> nghìn đồng. Hỏi ông An cần ít nhất bao nhiêu triệu đồng để xây bể? <i>(Làm tròn kết quả đến hàng phần chục)</i>`,
+    answer:"7,2",
+    hints:[
+      "Gợi ý 1: Biểu diễn tổng diện tích cần xây (1 mặt đáy + 4 mặt bên) theo cạnh đáy x rồi tìm giá trị nhỏ nhất.",
+      "Gợi ý 2: Từ V = x²h = 4 ⇒ h = 4/x², suy ra diện tích xây dựng S(x) = x² + 4xh = x² + 16/x (x > 0).",
+      "Gợi ý 3: Giải S'(x) = 2x − 16/x² = 0 để tìm x, tính diện tích nhỏ nhất S_min rồi nhân với 0,6 triệu đồng/m²."
+    ],
+    solution:`Gọi cạnh đáy là <span class="math"><i>x</i> &gt; 0</span> (m) và chiều cao <span class="math"><i>h</i> = <span class="frac"><span class="num">4</span><span class="den"><i>x</i><sup>2</sup></span></span></span>. Diện tích xây (không nắp) là <span class="math"><i>S</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 4<i>xh</i> = <i>x</i><sup>2</sup> + <span class="frac"><span class="num">16</span><span class="den"><i>x</i></span></span></span>. Đạo hàm <span class="math"><i>S</i>'(<i>x</i>) = 2<i>x</i> − <span class="frac"><span class="num">16</span><span class="den"><i>x</i><sup>2</sup></span></span> = 0 ⇔ <i>x</i> = 2</span>. Do đó <span class="math"><i>S</i><sub>min</sub> = <i>S</i>(2) = 12</span> m<sup>2</sup>. Chi phí nhỏ nhất là <span class="math">12 × 0,6 = </span> <b>7,2</b> triệu đồng.`
+  },
+  {
+    id:"III3", part:3, num:3, type:"short", level:"Thông hiểu", maxScore:0.5,
+    prompt:`Trong không gian <span class="math"><i>Oxyz</i></span>, cho hai véc-tơ <span class="math"><span class="vec"><i>a</i></span> = (5; <i>m</i> − 1; 4)</span>, <span class="math"><span class="vec"><i>b</i></span> = (<i>n</i>; 3; 2)</span>. Nếu <span class="math"><span class="vec"><i>a</i></span></span> cùng phương với <span class="math"><span class="vec"><i>b</i></span></span> thì giá trị <span class="math">2<i>n</i> − <i>m</i></span> bằng bao nhiêu?`,
+    answer:"-2",
+    hints:[
+      "Gợi ý 1: Áp dụng điều kiện hai véc-tơ cùng phương trong không gian Oxyz.",
+      "Gợi ý 2: Vì b ≠ 0, a cùng phương với b khi và chỉ khi tồn tại số thực k sao cho a = k·b.",
+      "Gợi ý 3: Từ cao độ 4 = 2k tìm được k = 2; tiếp tục tìm 2n = 5 và m − 1 = 3k để tính 2n − m."
+    ],
+    solution:`Ta có <span class="math"><span class="vec"><i>a</i></span> = <i>k</i><span class="vec"><i>b</i></span> ⇔ 4 = 2<i>k</i> ⇒ <i>k</i> = 2</span>. Từ đó <span class="math">2<i>n</i> = 5 ⇒ <i>n</i> = <span class="frac"><span class="num">5</span><span class="den">2</span></span></span> và <span class="math"><i>m</i> − 1 = 6 ⇒ <i>m</i> = 7</span>. Vậy <span class="math">2<i>n</i> − <i>m</i> = 5 − 7 = </span> <b>-2</b>.`
+  },
+  {
+    id:"III4", part:3, num:4, type:"short", level:"Vận dụng", maxScore:0.5,
+    prompt:`Một chiếc đèn chùm trang trí có trọng lượng <span class="math">150</span> (N) được treo cân bằng tại điểm <span class="math"><i>S</i>(0; 0; 4)</span> trong không gian <span class="math"><i>Oxyz</i></span> (đơn vị: mét) bởi ba dây cáp không dãn, không đàn hồi, gắn vào ba móc treo trên trần nhà tại <span class="math"><i>A</i>(0; 1; 5)</span>, <span class="math"><i>B</i>(<span class="frac"><span class="num"><span class="sqrt"><span>3</span></span></span><span class="den">2</span></span>; −<span class="frac"><span class="num">1</span><span class="den">2</span></span>; 5)</span> và <span class="math"><i>C</i>(−<span class="frac"><span class="num"><span class="sqrt"><span>3</span></span></span><span class="den">2</span></span>; −<span class="frac"><span class="num">1</span><span class="den">2</span></span>; 5)</span>. Biết độ lớn lực căng ba dây bằng nhau. Tính độ lớn lực căng mỗi dây cáp (đơn vị: Niutơn, <i>làm tròn đến hàng phần chục</i>).`,
+    answer:"70,7",
+    hints:[
+      "Gợi ý 1: Biểu diễn ba lực căng dọc theo các véc-tơ đơn vị trên ba dây SA, SB, SC và dùng điều kiện cân bằng lực.",
+      "Gợi ý 2: Với độ lớn lực căng T > 0, F₁ = (T/SA)·SA, F₂ = (T/SB)·SB, F₃ = (T/SC)·SC và F₁ + F₂ + F₃ + P = 0 với P = (0; 0; −150).",
+      "Gợi ý 3: Tính được SA = SB = SC = √2 và tổng SA + SB + SC = (0; 0; 3); cân bằng cao độ để tìm T rồi làm tròn hàng phần chục."
+    ],
+    solSvg:"fig_III_4_sol",
+    solution:`Ta có <span class="math"><span class="vec"><i>SA</i></span> = (0; 1; 1)</span>, <span class="math"><span class="vec"><i>SB</i></span> = (<span class="frac"><span class="num"><span class="sqrt"><span>3</span></span></span><span class="den">2</span></span>; −<span class="frac"><span class="num">1</span><span class="den">2</span></span>; 1)</span>, <span class="math"><span class="vec"><i>SC</i></span> = (−<span class="frac"><span class="num"><span class="sqrt"><span>3</span></span></span><span class="den">2</span></span>; −<span class="frac"><span class="num">1</span><span class="den">2</span></span>; 1)</span> nên <span class="math"><i>SA</i> = <i>SB</i> = <i>SC</i> = <span class="sqrt"><span>2</span></span></span>. Hợp lực ba lực căng là <span class="math"><span class="frac"><span class="num"><i>T</i></span><span class="den"><span class="sqrt"><span>2</span></span></span></span>(<span class="vec"><i>SA</i></span> + <span class="vec"><i>SB</i></span> + <span class="vec"><i>SC</i></span>) = (0; 0; <span class="frac"><span class="num">3<i>T</i></span><span class="den"><span class="sqrt"><span>2</span></span></span></span>)</span>. Điều kiện cân bằng: <span class="math"><span class="frac"><span class="num">3<i>T</i></span><span class="den"><span class="sqrt"><span>2</span></span></span></span> = 150 ⇔ <i>T</i> = 50<span class="sqrt"><span>2</span></span> ≈ </span> <b>70,7</b> (N).`
+  },
+  {
+    id:"III5", part:3, num:5, type:"short", level:"Vận dụng", maxScore:0.5,
+    prompt:`Trong không gian <span class="math"><i>Oxyz</i></span>, cho ba điểm <span class="math"><i>A</i>(4; 3; 1)</span>, <span class="math"><i>B</i>(3; 1; 3)</span>, <span class="math"><i>C</i>(1; 2; −1)</span>. Điểm <span class="math"><i>M</i>(<i>a</i>; <i>b</i>; <i>c</i>)</span> sao cho <span class="math"><i>P</i> = 2<i>MA</i><sup>2</sup> − <i>MB</i><sup>2</sup> + 4<i>MC</i></span> nhỏ nhất. Tính giá trị <span class="math"><i>T</i> = <i>a</i> + <i>b</i> + <i>c</i></span>.`,
+    answer:"6,2",
+    hints:[
+      "Gợi ý 1: Thu gọn 2MA² − MB² về dạng MI² + hằng số nhờ tâm tỉ cự I, rồi đánh giá MI² + 4MC bằng bất đẳng thức tam giác.",
+      "Gợi ý 2: Chọn I thỏa mãn 2IA − IB = 0 ⇒ I = 2A − B, khi đó 2MA² − MB² = MI² + (2IA² − IB²). Dùng MI + MC ≥ IC.",
+      "Gợi ý 3: Tìm được I(5; 5; −1) và IC = 5; đánh giá MI² + 4MC ≥ (MI − 2)² + 16 ≥ 16, dấu bằng khi M thuộc đoạn IC với IM = (2/5)IC."
+    ],
+    solSvg:"fig_III_5_sol",
+    solution:`Gọi <span class="math"><i>I</i></span> thỏa mãn <span class="math">2<span class="vec"><i>IA</i></span> − <span class="vec"><i>IB</i></span> = <span class="vec">0</span> ⇒ <i>I</i>(5; 5; −1)</span>. Ta có <span class="math">2<i>MA</i><sup>2</sup> − <i>MB</i><sup>2</sup> = <i>MI</i><sup>2</sup> + 2<i>IA</i><sup>2</sup> − <i>IB</i><sup>2</sup> = <i>MI</i><sup>2</sup> − 18</span>. Do <span class="math"><i>IC</i> = 5</span> và <span class="math"><i>MI</i> + <i>MC</i> ≥ <i>IC</i> = 5</span> nên <span class="math"><i>MI</i><sup>2</sup> + 4<i>MC</i> ≥ <i>MI</i><sup>2</sup> + 4(5 − <i>MI</i>) = (<i>MI</i> − 2)<sup>2</sup> + 16 ≥ 16</span>. Dấu bằng khi <span class="math"><i>M</i></span> thuộc đoạn <span class="math"><i>IC</i></span> và <span class="math"><span class="vec"><i>IM</i></span> = <span class="frac"><span class="num">2</span><span class="den">5</span></span><span class="vec"><i>IC</i></span> = (−<span class="frac"><span class="num">8</span><span class="den">5</span></span>; −<span class="frac"><span class="num">6</span><span class="den">5</span></span>; 0)</span> ⇒ <span class="math"><i>M</i>(<span class="frac"><span class="num">17</span><span class="den">5</span></span>; <span class="frac"><span class="num">19</span><span class="den">5</span></span>; −1)</span>. Vậy <span class="math"><i>T</i> = <span class="frac"><span class="num">31</span><span class="den">5</span></span> = </span> <b>6,2</b>.`
+  },
+  {
+    id:"III6", part:3, num:6, type:"short", level:"Vận dụng", maxScore:0.5,
+    prompt:`Thống kê thời gian đọc sách mỗi ngày của 400 học sinh tại một trường THPT ta được bảng ghép nhóm sau:
+    <div class="data-table"><table><tr><th>Thời gian (phút)</th><th>[0; 20)</th><th>[20; 40)</th><th>[40; 60)</th><th>[60; 80)</th><th>[80; 100)</th></tr><tr><td><b>Tần số</b></td><td><i>a</i></td><td>100</td><td><i>b</i></td><td>100</td><td>50</td></tr></table></div>
+    Biết rằng <span class="math"><i>a</i>, <i>b</i></span> là các số nguyên dương và khoảng tứ phân vị của mẫu số liệu ghép nhóm trên bằng <span class="math">36</span>. Khi đó, thời gian đọc sách trung bình mỗi ngày của 400 học sinh là bao nhiêu phút?`,
+    answer:"52",
+    hints:[
+      "Gợi ý 1: Dựa vào cỡ mẫu n = 400 xác định nhóm chứa Q₃ trước, rồi suy ra Q₁ nhờ Δ_Q = Q₃ − Q₁ = 36.",
+      "Gợi ý 2: Từ a + b = 150, tần số tích lũy đến hết nhóm [40; 60) luôn bằng 250 nên Q₃ nằm trong nhóm [60; 80).",
+      "Gợi ý 3: Tính được Q₃ = 70 ⇒ Q₁ = 34 ∈ [20; 40); giải công thức Q₁ tìm a = 30, b = 120 rồi tính số trung bình."
+    ],
+    solution:`Từ <span class="math"><i>n</i> = 400</span> suy ra <span class="math"><i>a</i> + <i>b</i> = 150</span>. Tần số tích lũy đến hết <span class="math">[40; 60)</span> là <span class="math">250 &lt; 300</span> và đến hết <span class="math">[60; 80)</span> là <span class="math">350 ≥ 300</span> nên <span class="math"><i>Q</i><sub>3</sub> = 60 + <span class="frac"><span class="num">300 − 250</span><span class="den">100</span></span>·20 = 70</span>. Suy ra <span class="math"><i>Q</i><sub>1</sub> = 70 − 36 = 34 ∈ [20; 40)</span>. Ta có <span class="math">20 + <span class="frac"><span class="num">100 − <i>a</i></span><span class="den">100</span></span>·20 = 34 ⇒ <i>a</i> = 30</span> và <span class="math"><i>b</i> = 120</span>. Thời gian trung bình: <span class="math"><i>x̄</i> = <span class="frac"><span class="num">30·10 + 100·30 + 120·50 + 100·70 + 50·90</span><span class="den">400</span></span> = <span class="frac"><span class="num">20800</span><span class="den">400</span></span> = </span> <b>52</b> phút.`
+  }
+];
+
+// ==================== ÂM THANH & NHẠC NỀN WEB AUDIO API ====================
+const AudioEngine = (() => {
+  let ctx = null, bgmTimer = null, bgmOn = true, sfxOn = true, step = 0;
+  const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00];
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+  }
+  function tone(freq, dur = 0.14, type = "sine", vol = 0.06) {
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur);
+  }
+  function startBgm() {
+    ensure();
+    if (bgmTimer || !bgmOn) return;
+    bgmTimer = setInterval(() => {
+      if (!bgmOn || !ctx) return;
+      tone(notes[step % notes.length], 0.32, "triangle", 0.025);
+      step++;
+    }, 520);
+  }
+  function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+  return {
+    unlock: () => { ensure(); if (bgmOn) startBgm(); },
+    toggleBgm: () => { bgmOn = !bgmOn; if (bgmOn) startBgm(); else stopBgm(); return bgmOn; },
+    toggleSfx: () => { sfxOn = !sfxOn; return sfxOn; },
+    play: (kind) => {
+      if (!sfxOn) return;
+      ensure();
+      if (kind === "click") tone(520, 0.06, "sine", 0.05);
+      else if (kind === "hint") { tone(440, 0.1, "triangle", 0.06); setTimeout(() => tone(587, 0.12, "triangle", 0.06), 90); }
+      else if (kind === "win") { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.22, "triangle", 0.07), i * 110)); }
+      else if (kind === "err") tone(200, 0.18, "sawtooth", 0.05);
+    }
+  };
+})();
+
+// ==================== TRẠNG THÁI TRÒ CHƠI ====================
+const state = {
+  name: "", cls: "", theme: "space",
+  answers: {}, hintsUsed: {},
+  startedAt: 0, elapsedSec: 0, timerId: null,
+  submitted: false, reviewMode: false, solUnlocked: false,
+  filter: "all", result: null
+};
+
+// ==================== TIỆN ÍCH CHẤM ĐIỂM ====================
+function normalizeShort(v) {
+  return String(v || "").replace(/\s+/g, "").replace(/\./g, ",").replace(/−/g, "-").trim();
+}
+function formatComma(num, digits = 2) {
+  return num.toFixed(digits).replace(".", ",");
+}
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+function hintMultiplier(count) {
+  return Math.pow(0.5, count || 0);
+}
+function isQuestionAnswered(q) {
+  const a = state.answers[q.id];
+  if (q.type === "mcq") return a !== undefined && a !== null;
+  if (q.type === "tf") return a && Object.keys(a).length === 4;
+  return typeof a === "string" && a.replace(/\s+/g, "").length > 0;
+}
+
+function gradeAll() {
+  let totalScore = 0, totalHints = 0, curStreak = 0, maxStreak = 0, fullCorrectCount = 0;
+  const wrongByPart = { 1: 0, 2: 0, 3: 0 };
+  const details = {};
+
+  QUESTIONS.forEach(q => {
+    const h = state.hintsUsed[q.id] || 0;
+    totalHints += h;
+    let raw = 0, fullCorrect = false;
+    const ans = state.answers[q.id];
+
+    if (q.type === "mcq") {
+      if (ans === q.answer) { raw = q.maxScore; fullCorrect = true; }
+    } else if (q.type === "tf") {
+      let c = 0;
+      q.statements.forEach(st => { if (ans && ans[st.key] === st.ans) c++; });
+      const scale = [0, 0.1, 0.25, 0.5, 1.0];
+      raw = scale[c];
+      fullCorrect = (c === 4);
+    } else {
+      if (normalizeShort(ans) === normalizeShort(q.answer)) { raw = q.maxScore; fullCorrect = true; }
+    }
+
+    const earned = raw * hintMultiplier(h);
+    totalScore += earned;
+    if (fullCorrect) {
+      fullCorrectCount++; curStreak++; if (curStreak > maxStreak) maxStreak = curStreak;
+    } else {
+      curStreak = 0; wrongByPart[q.part]++;
+    }
+    details[q.id] = { raw, earned, fullCorrect, hints: h };
+  });
+
+  const badges = [];
+  if (totalHints === 0 && fullCorrectCount > 0) badges.push("🛡️ Chinh phục không gợi ý");
+  else if (QUESTIONS.some(q => details[q.id].fullCorrect && details[q.id].hints === 0)) badges.push("💡 Tư duy độc lập");
+  if (maxStreak >= 5) badges.push(`🔥 Chuỗi ${maxStreak} câu đúng liên tiếp`);
+  else if (maxStreak >= 3) badges.push(`⚡ Chuỗi ${maxStreak} câu đúng liên tiếp`);
+  if (totalScore >= 9) badges.push("👑 Xuất sắc toàn diện");
+
+  return { totalScore, totalHints, maxStreak, fullCorrectCount, wrongByPart, details, badges };
+}
+
+// ==================== CHỦ ĐỀ ====================
+function setTheme(themeId) {
+  state.theme = themeId;
+  document.body.setAttribute("data-theme", themeId);
+  document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === themeId));
+  const sel = document.getElementById("hud-theme-select");
+  if (sel) sel.value = themeId;
+}
+function initThemes() {
+  const grid = document.getElementById("login-themes");
+  const sel = document.getElementById("hud-theme-select");
+  THEMES.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "theme-btn" + (t.id === state.theme ? " active" : "");
+    b.dataset.theme = t.id; b.textContent = t.label;
+    b.onclick = () => { AudioEngine.play("click"); setTheme(t.id); };
+    grid.appendChild(b);
+
+    const opt = document.createElement("option");
+    opt.value = t.id; opt.textContent = t.label;
+    sel.appendChild(opt);
+  });
+  sel.onchange = e => { AudioEngine.play("click"); setTheme(e.target.value); };
+}
+
+// ==================== HIỂN THỊ CÂU HỎI ====================
+function updateProgress() {
+  const done = QUESTIONS.filter(isQuestionAnswered).length;
+  const totalH = Object.values(state.hintsUsed).reduce((a, b) => a + b, 0);
+  document.getElementById("hud-progress").textContent = `📝 ${done}/22`;
+  document.getElementById("hud-hints").textContent = `💡 ${totalH}`;
+}
+
+function renderQuiz() {
+  const wrap = document.getElementById("quiz-container");
+  wrap.innerHTML = "";
+  const partTitles = {
+    1: "PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (12 câu — 3,0 điểm)",
+    2: "PHẦN II. Trắc nghiệm Đúng / Sai (4 câu — 4,0 điểm)",
+    3: "PHẦN III. Trắc nghiệm trả lời ngắn (6 câu — 3,0 điểm)"
+  };
+
+  [1, 2, 3].forEach(p => {
+    const qs = QUESTIONS.filter(q => {
+      if (q.part !== p) return false;
+      if (!state.reviewMode || !state.result) return true;
+      const d = state.result.details[q.id];
+      if (state.filter === "wrong") return !d.fullCorrect;
+      if (state.filter === "hinted") return d.hints > 0;
+      if (state.filter === "review") return !d.fullCorrect || d.hints > 0;
+      return true;
+    });
+    if (!qs.length) return;
+
+    const banner = document.createElement("div");
+    banner.className = "part-banner";
+    banner.textContent = partTitles[p];
+    wrap.appendChild(banner);
+
+    qs.forEach(q => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const hCount = state.hintsUsed[q.id] || 0;
+      const d = state.result ? state.result.details[q.id] : null;
+
+      let headExtra = "";
+      if (state.reviewMode && d) {
+        headExtra = d.fullCorrect
+          ? `<span style="color:var(--ok);font-weight:800;">✔ Đúng (+${formatComma(d.earned)}đ)</span>`
+          : `<span style="color:var(--bad);font-weight:800;">✘ Chưa trọn vẹn (+${formatComma(d.earned)}đ)</span>`;
+      }
+
+      let html = `
+        <div class="q-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="q-num">Câu ${q.num}</span>
+            <span class="badge-level">${q.level}</span>
+            ${hCount > 0 ? `<span style="font-size:0.8em;color:var(--warn);font-weight:700;">💡 Đã dùng ${hCount}/3 gợi ý</span>` : ""}
+          </div>
+          <div>${headExtra}</div>
+        </div>
+        <div class="q-prompt">${q.prompt}</div>
+        ${q.svg ? `<div class="svg-wrap">${SVGS[q.svg]}</div>` : ""}
+      `;
+
+      // Tương tác theo loại câu
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        html += `<div class="options-grid">`;
+        q.options.forEach((op, idx) => {
+          const sel = state.answers[q.id] === idx;
+          let cls = "opt-btn";
+          if (state.reviewMode) {
+            if (idx === q.answer) cls += " correct";
+            else if (sel && idx !== q.answer) cls += " wrong";
+          } else if (sel) cls += " selected";
+          html += `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${state.submitted ? "disabled" : ""}>
+            <span class="opt-key">${letters[idx]}</span><span>${op}</span>
+          </button>`;
+        });
+        html += `</div>`;
+      } else if (q.type === "tf") {
+        const cur = state.answers[q.id] || {};
+        q.statements.forEach(st => {
+          const val = cur[st.key];
+          let rowCls = "tf-row";
+          if (state.reviewMode) rowCls += (val === st.ans ? " is-ok" : " is-bad");
+          html += `<div class="${rowCls}">
+            <div><b>${st.key})</b> ${st.text}${state.reviewMode ? ` <b style="color:var(--accent);">[Đáp án: ${st.ans ? "Đúng" : "Sai"}]</b>` : ""}</div>
+            <div class="tf-btns">
+              <button type="button" class="tf-btn ${val === true ? "sel-t" : ""}" data-tf="${q.id}:${st.key}:1" ${state.submitted ? "disabled" : ""}>Đúng</button>
+              <button type="button" class="tf-btn ${val === false ? "sel-f" : ""}" data-tf="${q.id}:${st.key}:0" ${state.submitted ? "disabled" : ""}>Sai</button>
+            </div>
+          </div>`;
+        });
+      } else {
+        const val = state.answers[q.id] || "";
+        html += `<div style="margin-top:12px;">
+          <input type="text" data-short="${q.id}" value="${val.replace(/"/g, "&quot;")}" placeholder="Nhập đáp số (ví dụ: 0,5 hoặc -2)" ${state.submitted ? "disabled" : ""}>
+          ${state.reviewMode ? `<div style="margin-top:6px;font-weight:700;color:var(--accent);">Đáp án chuẩn: ${q.answer}</div>` : ""}
+        </div>`;
+      }
+
+      // Khu vực gợi ý (tối đa 3 lần, giảm 50% mỗi lần)
+      html += `<div class="hint-area">`;
+      if (!state.submitted) {
+        const rem = 3 - hCount;
+        html += `<button type="button" class="btn btn-secondary" style="padding:7px 12px;font-size:0.86em;" data-hint="${q.id}" ${rem <= 0 ? "disabled" : ""}>
+          💡 Gợi ý (${hCount}/3${rem > 0 ? " • giảm 50% điểm câu này" : " • đã hết"})
+        </button>`;
+      }
+      for (let i = 0; i < hCount; i++) {
+        html += `<div class="hint-item">${q.hints[i]}</div>`;
+      }
+      html += `</div>`;
+
+      // Lời giải chi tiết: CHỈ hiện khi đã nộp bài + đang ở chế độ xem lại + đã mở khóa mật khẩu
+      if (state.submitted && state.reviewMode && state.solUnlocked) {
+        html += `<div class="sol-box">
+          <b>📘 Lời giải chi tiết:</b><br>${q.solution}
+          ${q.solSvg ? `<div class="svg-wrap">${SVGS[q.solSvg]}</div>` : ""}
+        </div>`;
+      }
+
+      card.innerHTML = html;
+      wrap.appendChild(card);
+    });
+  });
+
+  if (!wrap.children.length) {
+    wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">🎉 Không có câu nào thuộc bộ lọc này!</div>`;
+  }
+
+  // Gắn sự kiện
+  wrap.querySelectorAll("[data-qid]").forEach(btn => {
+    btn.onclick = () => {
+      AudioEngine.play("click");
+      state.answers[btn.dataset.qid] = Number(btn.dataset.idx);
+      renderQuiz(); updateProgress();
+    };
+  });
+  wrap.querySelectorAll("[data-tf]").forEach(btn => {
+    btn.onclick = () => {
+      AudioEngine.play("click");
+      const [qid, k, v] = btn.dataset.tf.split(":");
+      if (!state.answers[qid]) state.answers[qid] = {};
+      state.answers[qid][k] = (v === "1");
+      renderQuiz(); updateProgress();
+    };
+  });
+  wrap.querySelectorAll("[data-short]").forEach(inp => {
+    inp.oninput = () => { state.answers[inp.dataset.short] = inp.value; updateProgress(); };
+  });
+  wrap.querySelectorAll("[data-hint]").forEach(btn => {
+    btn.onclick = () => {
+      const qid = btn.dataset.hint;
+      const cur = state.hintsUsed[qid] || 0;
+      if (cur >= 3) return;
+      AudioEngine.play("hint");
+      state.hintsUsed[qid] = cur + 1;
+      renderQuiz(); updateProgress();
+    };
+  });
+}
+
+// ==================== XUẤT ẢNH PNG CHỨNG NHẬN (TƯƠNG THÍCH IOS SAFARI) ====================
+function drawCertificatePNG() {
+  const c = document.getElementById("cert-canvas");
+  const ctx = c.getContext("2d");
+  const r = state.result;
+
+  // Nền
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1380);
+  grad.addColorStop(0, "#0b1533");
+  grad.addColorStop(1, "#1a2b5c");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1380);
+
+  // Chữ chìm Thầy Trình Toán
+  ctx.save();
+  ctx.fillStyle = "rgba(255,255,255,0.055)";
+  ctx.font = "bold 46px sans-serif";
+  ctx.translate(540, 690);
+  ctx.rotate(-0.45);
+  for (let y = -650; y <= 650; y += 220) {
+    for (let x = -650; x <= 650; x += 460) {
+      ctx.fillText(WATERMARK_TEXT, x, y);
+    }
+  }
+  ctx.restore();
+
+  // Viền vàng
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(36, 36, 1008, 1308);
+  ctx.strokeStyle = "rgba(251,191,36,0.45)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(52, 52, 976, 1276);
+
+  // Tiêu đề
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#93c5fd";
+  ctx.font = "bold 28px sans-serif";
+  ctx.fillText("SỞ GD&ĐT HẢI PHÒNG • KIỂM TRA CUỐI HK1 TOÁN 12", 540, 125);
+
+  ctx.fillStyle = "#fde047";
+  ctx.font = "bold 54px sans-serif";
+  ctx.fillText("CHỨNG NHẬN HOÀN THÀNH", 540, 200);
+
+  // Thông tin học sinh
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 44px sans-serif";
+  ctx.fillText(state.name.toUpperCase(), 540, 290);
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText(`Lớp: ${state.cls}`, 540, 340);
+
+  // Hộp điểm
+  ctx.fillStyle = "rgba(56,189,248,0.18)";
+  ctx.fillRect(190, 385, 700, 170);
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(190, 385, 700, 170);
+
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "bold 88px sans-serif";
+  ctx.fillText(`${formatComma(r.totalScore)} / 10`, 540, 488);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "26px sans-serif";
+  ctx.fillText(`Đúng trọn vẹn: ${r.fullCorrectCount}/22 câu • Thời gian: ${formatTime(state.elapsedSec)} • Gợi ý: ${r.totalHints} lần`, 540, 535);
+
+  // Huy hiệu
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText("HUY HIỆU VINH DANH", 540, 625);
+  ctx.fillStyle = "#fef08a";
+  ctx.font = "bold 28px sans-serif";
+  const badgeLine = r.badges.length ? r.badges.join("   |   ") : "🌱 Nỗ lực hoàn thành bài thi";
+  ctx.fillText(badgeLine, 540, 675);
+
+  // Tóm tắt lỗi sai theo từng phần (LỆNH CỨNG 11)
+  ctx.fillStyle = "rgba(255,255,255,0.08)";
+  ctx.fillRect(110, 735, 860, 320);
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(110, 735, 860, 320);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText("TÓM TẮT LỖI SAI THEO TỪNG PHẦN:", 150, 795);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "28px sans-serif";
+  ctx.fillText(`• Phần I (Trắc nghiệm 4 lựa chọn - 12 câu): sai ${r.wrongByPart[1]} câu`, 150, 860);
+  ctx.fillText(`• Phần II (Trắc nghiệm Đúng / Sai - 4 câu): chưa trọn vẹn ${r.wrongByPart[2]} câu`, 150, 920);
+  ctx.fillText(`• Phần III (Trả lời ngắn - 6 câu): sai ${r.wrongByPart[3]} câu`, 150, 980);
+  ctx.fillStyle = "#fbbf24";
+  ctx.fillText(`• Chuỗi đúng liên tiếp cao nhất: ${r.maxStreak} câu`, 150, 1030);
+
+  // Footer
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "24px sans-serif";
+  const nowStr = new Date().toLocaleString("vi-VN");
+  ctx.fillText(`Thời điểm nộp bài: ${nowStr} • ${WATERMARK_TEXT}`, 540, 1280);
+
+  return c.toDataURL("image/png");
+}
+
+// ==================== LUỒNG ĐIỀU KHIỂN ====================
+initThemes();
+
+document.getElementById("btn-bgm-login").onclick = e => {
+  const on = AudioEngine.toggleBgm();
+  e.target.textContent = on ? "🔊 Nhạc nền: Bật" : "🔇 Nhạc nền: Tắt";
+  document.getElementById("btn-bgm").textContent = on ? "🔊 Nhạc" : "🔇 Nhạc";
+};
+document.getElementById("btn-bgm").onclick = e => {
+  const on = AudioEngine.toggleBgm();
+  e.target.textContent = on ? "🔊 Nhạc" : "🔇 Nhạc";
+};
+document.getElementById("btn-sfx").onclick = e => {
+  const on = AudioEngine.toggleSfx();
+  e.target.textContent = on ? "🔔 Âm" : "🔕 Âm";
+};
+
+document.getElementById("btn-start").onclick = () => {
+  const name = document.getElementById("inp-name").value.trim();
+  const cls = document.getElementById("inp-class").value.trim();
+  const err = document.getElementById("login-err");
+  if (!name || !cls) {
+    AudioEngine.play("err");
+    err.textContent = "Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!";
+    err.classList.remove("hidden");
+    return;
+  }
+  err.classList.add("hidden");
+  state.name = name; state.cls = cls;
+  state.startedAt = Date.now(); state.elapsedSec = 0;
+  AudioEngine.unlock(); AudioEngine.play("click");
+
+  document.getElementById("hud-student").textContent = `👤 ${state.name} (${state.cls})`;
+  document.getElementById("screen-login").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = setInterval(() => {
+    state.elapsedSec = Math.floor((Date.now() - state.startedAt) / 1000);
+    document.getElementById("hud-timer").textContent = `⏱ ${formatTime(state.elapsedSec)}`;
+  }, 1000);
+
+  renderQuiz(); updateProgress();
+};
+
+document.getElementById("btn-submit").onclick = () => {
+  const done = QUESTIONS.filter(isQuestionAnswered).length;
+  if (done < 22 && !confirm(`Bạn mới làm ${done}/22 câu. Vẫn nộp bài ngay chứ?`)) return;
+
+  if (state.timerId) clearInterval(state.timerId);
+  state.submitted = true; state.reviewMode = false;
+  state.result = gradeAll();
+  AudioEngine.play("win");
+
+  const r = state.result;
+  document.getElementById("res-student").textContent = `${state.name} — Lớp ${state.cls}`;
+  document.getElementById("res-score").textContent = `${formatComma(r.totalScore)} / 10`;
+  document.getElementById("res-stats").textContent =
+    `Đúng trọn vẹn: ${r.fullCorrectCount}/22 câu • Thời gian: ${formatTime(state.elapsedSec)} • Số lần dùng gợi ý: ${r.totalHints}`;
+
+  const bWrap = document.getElementById("res-badges");
+  bWrap.innerHTML = (r.badges.length ? r.badges : ["🌱 Hoàn thành thử thách"])
+    .map(b => `<span class="honor-badge">${b}</span>`).join("");
+
+  document.getElementById("res-part-summary").innerHTML = `
+    • Phần I (12 câu TN 4 lựa chọn): sai <b>${r.wrongByPart[1]}</b> câu.<br>
+    • Phần II (4 câu Đúng/Sai): chưa trọn vẹn <b>${r.wrongByPart[2]}</b> câu.<br>
+    • Phần III (6 câu Trả lời ngắn): sai <b>${r.wrongByPart[3]}</b> câu.<br>
+    • Chuỗi câu đúng liên tiếp cao nhất: <b>${r.maxStreak}</b> câu.
+  `;
+
+  document.getElementById("screen-quiz").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+document.getElementById("btn-review").onclick = () => {
+  AudioEngine.play("click");
+  state.reviewMode = true;
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+  document.getElementById("submit-bar").classList.add("hidden");
+  document.getElementById("review-bar").classList.remove("hidden");
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+document.getElementById("btn-back-result").onclick = () => {
+  AudioEngine.play("click");
+  document.getElementById("screen-quiz").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+};
+
+document.getElementById("btn-unlock-sol").onclick = () => {
+  const val = document.getElementById("inp-sol-pass").value.trim();
+  const err = document.getElementById("unlock-err");
+  if (val === SOLUTION_PASS) {
+    AudioEngine.play("win");
+    state.solUnlocked = true;
+    err.classList.add("hidden");
+    document.getElementById("unlock-panel").classList.add("hidden");
+    document.getElementById("review-lock-status").textContent = "✅ Đã mở khóa toàn bộ lời giải chi tiết!";
+    renderQuiz();
+  } else {
+    AudioEngine.play("err");
+    err.textContent = "Mật khẩu chưa đúng!";
+    err.classList.remove("hidden");
+  }
+};
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.onclick = () => {
+    AudioEngine.play("click");
+    state.filter = btn.dataset.filter;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderQuiz();
+  };
+});
+
+document.getElementById("btn-download-png").onclick = () => {
+  AudioEngine.play("click");
+  const dataUrl = drawCertificatePNG();
+  const img = document.getElementById("png-preview-img");
+  img.src = dataUrl;
+  document.getElementById("png-preview-box").classList.remove("hidden");
+  try {
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = `ChungNhan_${state.name.replace(/\s+/g, "_")}_${state.cls}.png`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  } catch (e) {}
+};
+
+document.getElementById("btn-retry").onclick = () => {
+  if (!confirm("Bắt đầu làm lại bài từ đầu?")) return;
+  state.answers = {}; state.hintsUsed = {};
+  state.submitted = false; state.reviewMode = false; state.solUnlocked = false;
+  state.filter = "all"; state.result = null;
+  document.getElementById("png-preview-box").classList.add("hidden");
+  document.getElementById("unlock-panel").classList.remove("hidden");
+  document.getElementById("inp-sol-pass").value = "";
+  document.getElementById("review-lock-status").textContent = "Lời giải chi tiết đang khóa. Nhập mật khẩu để mở khóa toàn bộ lời giải.";
+  document.getElementById("review-bar").classList.add("hidden");
+  document.getElementById("submit-bar").classList.remove("hidden");
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+  state.startedAt = Date.now(); state.elapsedSec = 0;
+  state.timerId = setInterval(() => {
+    state.elapsedSec = Math.floor((Date.now() - state.startedAt) / 1000);
+    document.getElementById("hud-timer").textContent = `⏱ ${formatTime(state.elapsedSec)}`;
+  }, 1000);
+  renderQuiz(); updateProgress();
+};
+</script>
+</body>
+</html>
